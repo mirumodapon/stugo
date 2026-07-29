@@ -8,7 +8,7 @@ import (
 func main() {
 	fmt.Println("Hello, stugo")
 
-	if cfg, err := config.Load[config.Config]("./config.yaml"); err != nil {
+	if cfg, err := config.Load("./config.yaml"); err != nil {
 		panic(err)
 	} else {
 		fmt.Println(cfg)
