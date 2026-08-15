@@ -1,6 +1,7 @@
 package http
 
 import (
+	"context"
 	"fmt"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -8,6 +9,7 @@ import (
 	"stugo/internal/config"
 	"stugo/internal/middleware"
 	"stugo/pkg/logger"
+	"time"
 )
 
 type HttpServer struct {
@@ -43,4 +45,13 @@ func (s *HttpServer) Run() error {
 	}
 
 	return nil
+}
+
+func (s *HttpServer) Shutdown(timeout time.Duration) error {
+	s.log.Info("http server shutting down")
+
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+
+	return s.server.Shutdown(ctx)
 }

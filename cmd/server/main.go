@@ -2,9 +2,13 @@ package main
 
 import (
 	"go.uber.org/zap"
+	"os"
+	"os/signal"
 	"stugo/internal/config"
 	"stugo/internal/transport/http"
 	"stugo/pkg/logger"
+	"syscall"
+	"time"
 )
 
 func main() {
@@ -30,7 +34,19 @@ func main() {
 		log.Fatal("failed to create server", zap.Error(err))
 	}
 
-	if err := server.Run(); err != nil {
-		log.Error("server stopped", zap.Error(err))
+	go func() {
+		if err := server.Run(); err != nil {
+			log.Error("server stopped", zap.Error(err))
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	if err := server.Shutdown(5 * time.Second); err != nil {
+		log.Fatal("server forced to shutdown", zap.Error(err))
 	}
+
+	log.Info("server exited")
 }
