@@ -25,6 +25,7 @@ func NewServer(log *logger.Logger, cfg *config.Config) (*HttpServer, error) {
 		return nil, err
 	}
 
+	r.Use(middleware.Recovery(log))
 	r.Use(middleware.Logger(log))
 	registerRoutes(r)
 
