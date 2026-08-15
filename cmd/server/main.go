@@ -1,14 +1,13 @@
 package main
 
 import (
+	"go.uber.org/zap"
 	"stugo/internal/config"
 	"stugo/pkg/logger"
 )
 
 func main() {
-	flags := parseFlag()
-
-	cfg, err := config.Load(flags.ConfigPath)
+	cfg, err := config.Load()
 
 	if err != nil {
 		panic(err)
@@ -21,4 +20,6 @@ func main() {
 	}
 
 	defer func() { _ = log.Sync() }()
+
+	log.Info("server started", zap.String("mode", cfg.Mode))
 }
