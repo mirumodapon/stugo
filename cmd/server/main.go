@@ -24,7 +24,11 @@ func main() {
 
 	log.Info("server started", zap.String("mode", cfg.Mode))
 
-	server := http.NewServer(log, cfg)
+	server, err := http.NewServer(log, cfg)
+
+	if err != nil {
+		log.Fatal("failed to create server", zap.Error(err))
+	}
 
 	if err := server.Run(); err != nil {
 		log.Error("server stopped", zap.Error(err))

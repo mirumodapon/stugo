@@ -1,2 +1,3 @@
 mode: dev
 port: 8000
+trusted_proxies: []

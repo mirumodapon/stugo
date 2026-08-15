@@ -16,8 +16,13 @@ type HttpServer struct {
 	log    *logger.Logger
 }
 
-func NewServer(log *logger.Logger, cfg *config.Config) *HttpServer {
+func NewServer(log *logger.Logger, cfg *config.Config) (*HttpServer, error) {
 	r := gin.New()
+
+	if err := r.SetTrustedProxies(cfg.TrustedProxies); err != nil {
+		return nil, err
+	}
+
 	r.Use(middleware.Logger(log))
 
 	return &HttpServer{
@@ -27,7 +32,7 @@ func NewServer(log *logger.Logger, cfg *config.Config) *HttpServer {
 			Handler: r,
 			Addr:    fmt.Sprintf(":%d", cfg.Port),
 		},
-	}
+	}, nil
 }
 
 func (s *HttpServer) Run() error {
