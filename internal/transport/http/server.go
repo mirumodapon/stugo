@@ -6,6 +6,7 @@ import (
 	"go.uber.org/zap"
 	"net/http"
 	"stugo/internal/config"
+	"stugo/internal/middleware"
 	"stugo/pkg/logger"
 )
 
@@ -17,6 +18,7 @@ type HttpServer struct {
 
 func NewServer(log *logger.Logger, cfg *config.Config) *HttpServer {
 	r := gin.New()
+	r.Use(middleware.Logger(log))
 
 	return &HttpServer{
 		log:    log,
