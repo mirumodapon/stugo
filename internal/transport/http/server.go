@@ -26,6 +26,7 @@ func NewServer(log *logger.Logger, cfg *config.Config) (*HttpServer, error) {
 	}
 
 	r.Use(middleware.Recovery(log))
+	r.Use(middleware.CORS(cfg.CorsOrigins))
 	r.Use(middleware.Logger(log))
 	registerRoutes(r)
 

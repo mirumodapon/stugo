@@ -1,3 +1,5 @@
 mode: dev
 port: 8000
 trusted_proxies: []
+cors_origins:
+  - "http://localhost:3000"
