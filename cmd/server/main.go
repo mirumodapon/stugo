@@ -3,6 +3,7 @@ package main
 import (
 	"go.uber.org/zap"
 	"stugo/internal/config"
+	"stugo/internal/transport/http"
 	"stugo/pkg/logger"
 )
 
@@ -22,4 +23,10 @@ func main() {
 	defer func() { _ = log.Sync() }()
 
 	log.Info("server started", zap.String("mode", cfg.Mode))
+
+	server := http.NewServer(log, cfg)
+
+	if err := server.Run(); err != nil {
+		log.Error("server stopped", zap.Error(err))
+	}
 }

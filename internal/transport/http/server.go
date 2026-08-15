@@ -1,0 +1,39 @@
+package http
+
+import (
+	"fmt"
+	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
+	"net/http"
+	"stugo/internal/config"
+	"stugo/pkg/logger"
+)
+
+type HttpServer struct {
+	server *http.Server
+	router *gin.Engine
+	log    *logger.Logger
+}
+
+func NewServer(log *logger.Logger, cfg *config.Config) *HttpServer {
+	r := gin.New()
+
+	return &HttpServer{
+		log:    log,
+		router: r,
+		server: &http.Server{
+			Handler: r,
+			Addr:    fmt.Sprintf(":%d", cfg.Port),
+		},
+	}
+}
+
+func (s *HttpServer) Run() error {
+	s.log.Info("http server listening", zap.String("addr", s.server.Addr))
+
+	if err := s.server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		return err
+	}
+
+	return nil
+}
