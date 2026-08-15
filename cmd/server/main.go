@@ -1,18 +1,24 @@
 package main
 
 import (
-	"fmt"
 	"stugo/internal/config"
+	"stugo/pkg/logger"
 )
 
 func main() {
 	flags := parseFlag()
 
-	fmt.Println("Hello, stugo")
+	cfg, err := config.Load(flags.ConfigPath)
 
-	if cfg, err := config.Load(flags.ConfigPath); err != nil {
+	if err != nil {
 		panic(err)
-	} else {
-		fmt.Println(cfg)
 	}
+
+	log, err := logger.NewLogger(cfg.Mode)
+
+	if err != nil {
+		panic(err)
+	}
+
+	defer func() { _ = log.Sync() }()
 }
