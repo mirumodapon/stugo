@@ -1,13 +1,13 @@
 package http
 
 import (
-	"github.com/gin-gonic/gin"
 	"stugo/internal/transport/http/handler"
 )
 
-func registerRoutes(r *gin.Engine) {
-	healthHandler := handler.NewHealthHandler()
+func registerRoutes(server *HttpServer) {
+	healthHandler := handler.NewHealthHandler(server.db)
 
+	r := server.router
 	v1 := r.Group("/api/v1")
 
 	v1.GET("", healthHandler.Healthz)

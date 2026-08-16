@@ -30,9 +30,8 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database) (*
 	r.Use(middleware.Recovery(log))
 	r.Use(middleware.CORS(cfg.CorsOrigins))
 	r.Use(middleware.Logger(log))
-	registerRoutes(r)
 
-	return &HttpServer{
+	httpServer := &HttpServer{
 		log:    log,
 		router: r,
 		db:     db,
@@ -40,7 +39,11 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database) (*
 			Handler: r,
 			Addr:    fmt.Sprintf(":%d", cfg.Port),
 		},
-	}, nil
+	}
+
+	registerRoutes(httpServer)
+
+	return httpServer, nil
 }
 
 func (s *HttpServer) Run() error {
