@@ -6,6 +6,7 @@ import (
 	"os/signal"
 	"stugo/internal/config"
 	"stugo/internal/database"
+	"stugo/internal/valkey"
 	"stugo/internal/transport/http"
 	"stugo/pkg/logger"
 	"syscall"
@@ -35,9 +36,17 @@ func main() {
 
 	defer db.Close()
 
+	vk, err := valkey.NewValkey(&cfg.Valkey)
+
+	if err != nil {
+		log.Fatal("failed to create valkey", zap.Error(err))
+	}
+
+	defer vk.Close()
+
 	log.Info("server started", zap.String("mode", cfg.Mode))
 
-	server, err := http.NewServer(log, cfg, db)
+	server, err := http.NewServer(log, cfg, db, vk)
 
 	if err != nil {
 		log.Fatal("failed to create server", zap.Error(err))

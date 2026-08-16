@@ -9,6 +9,7 @@ import (
 	"stugo/internal/config"
 	"stugo/internal/database"
 	"stugo/internal/middleware"
+	"stugo/internal/valkey"
 	"stugo/pkg/logger"
 	"time"
 )
@@ -18,9 +19,10 @@ type HttpServer struct {
 	router *gin.Engine
 	log    *logger.Logger
 	db     *database.Database
+	vk *valkey.Valkey
 }
 
-func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database) (*HttpServer, error) {
+func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk *valkey.Valkey) (*HttpServer, error) {
 	r := gin.New()
 
 	if err := r.SetTrustedProxies(cfg.TrustedProxies); err != nil {
@@ -35,6 +37,7 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database) (*
 		log:    log,
 		router: r,
 		db:     db,
+		vk: vk,
 		server: &http.Server{
 			Handler: r,
 			Addr:    fmt.Sprintf(":%d", cfg.Port),

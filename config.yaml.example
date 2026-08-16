@@ -9,3 +9,7 @@ db:
   user: stugo
   password: stugo
   name: stugo
+valkey:
+  host: localhost
+  port: 6379
+  password: "stugo"
