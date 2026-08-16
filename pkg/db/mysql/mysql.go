@@ -1,18 +1,18 @@
 package mysql
 
 import (
-	"stugo/pkg/db"
 	"database/sql"
 	"fmt"
 	_ "github.com/go-sql-driver/mysql"
+	"stugo/pkg/db"
 )
 
 type GetMysqlConnectionArgs struct {
-	Host     string `mapstructure:"host"`
-	Port     int    `mapstructure:"port"`
-	User     string `mapstructure:"user"`
-	Password string `mapstructure:"password"`
-	Name     string `mapstructure:"name"`
+	Host     string
+	Port     int
+	User     string
+	Password string
+	Name     string
 }
 
 func GetMysqlConnection(config GetMysqlConnectionArgs) (*sql.DB, error) {
