@@ -4,15 +4,13 @@ import (
 	"database/sql"
 	"stugo/internal/config"
 	"stugo/pkg/db/mysql"
-	"stugo/pkg/logger"
 )
 
 type Database struct {
-	Db  *sql.DB
-	log *logger.Logger
+	Db *sql.DB
 }
 
-func NewDatabase(cfg *config.DBConfig, log *logger.Logger) (*Database, error) {
+func NewDatabase(cfg *config.DBConfig) (*Database, error) {
 	db, err := mysql.GetMysqlConnection(mysql.GetMysqlConnectionArgs{
 		Host:     cfg.Host,
 		Port:     cfg.Port,
@@ -26,8 +24,7 @@ func NewDatabase(cfg *config.DBConfig, log *logger.Logger) (*Database, error) {
 	}
 
 	return &Database{
-		Db:  db,
-		log: log,
+		Db: db,
 	}, nil
 }
 

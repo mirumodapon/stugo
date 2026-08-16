@@ -28,7 +28,7 @@ func main() {
 
 	defer func() { _ = log.Sync() }()
 
-	db, err := database.NewDatabase(&cfg.DB, log)
+	db, err := database.NewDatabase(&cfg.DB)
 
 	if err != nil {
 		log.Fatal("failed to create database", zap.Error(err))
