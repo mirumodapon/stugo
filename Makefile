@@ -9,7 +9,10 @@ tidy:
 clean:
 	rm -rf bin
 
-build: bin/server
+build: bin/server bin/migrate
 
 bin/server:
 	go build -o bin/server ./cmd/server
+
+bin/migrate:
+	go build -o bin/migrate ./cmd/migrate
