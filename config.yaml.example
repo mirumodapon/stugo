@@ -3,3 +3,9 @@ port: 8000
 trusted_proxies: []
 cors_origins:
   - "http://localhost:3000"
+db:
+  host: localhost
+  port: 3306
+  user: stugo
+  password: stugo
+  name: stugo
