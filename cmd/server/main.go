@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/signal"
 	"stugo/internal/config"
+	"stugo/internal/database"
 	"stugo/internal/transport/http"
 	"stugo/pkg/logger"
 	"syscall"
@@ -26,9 +27,17 @@ func main() {
 
 	defer func() { _ = log.Sync() }()
 
+	db, err := database.NewDatabase(&cfg.DB, log)
+
+	if err != nil {
+		log.Fatal("failed to create database", zap.Error(err))
+	}
+
+	defer db.Close()
+
 	log.Info("server started", zap.String("mode", cfg.Mode))
 
-	server, err := http.NewServer(log, cfg)
+	server, err := http.NewServer(log, cfg, db)
 
 	if err != nil {
 		log.Fatal("failed to create server", zap.Error(err))

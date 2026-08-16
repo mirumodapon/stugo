@@ -7,6 +7,7 @@ import (
 	"go.uber.org/zap"
 	"net/http"
 	"stugo/internal/config"
+	"stugo/internal/database"
 	"stugo/internal/middleware"
 	"stugo/pkg/logger"
 	"time"
@@ -16,9 +17,10 @@ type HttpServer struct {
 	server *http.Server
 	router *gin.Engine
 	log    *logger.Logger
+	db     *database.Database
 }
 
-func NewServer(log *logger.Logger, cfg *config.Config) (*HttpServer, error) {
+func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database) (*HttpServer, error) {
 	r := gin.New()
 
 	if err := r.SetTrustedProxies(cfg.TrustedProxies); err != nil {
@@ -33,6 +35,7 @@ func NewServer(log *logger.Logger, cfg *config.Config) (*HttpServer, error) {
 	return &HttpServer{
 		log:    log,
 		router: r,
+		db:     db,
 		server: &http.Server{
 			Handler: r,
 			Addr:    fmt.Sprintf(":%d", cfg.Port),
