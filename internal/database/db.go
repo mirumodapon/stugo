@@ -1,6 +1,7 @@
 package database
 
 import (
+	"context"
 	"database/sql"
 	"stugo/internal/config"
 	"stugo/pkg/db/mysql"
@@ -34,4 +35,22 @@ func (db *Database) Close() error {
 
 func (db *Database) Ping() error {
 	return db.Db.Ping()
+}
+
+func (db *Database) WithTx(ctx context.Context, fn func(tx *sql.Tx) error) error {
+	tx, err := db.Db.BeginTx(ctx, nil)
+
+	if err != nil {
+		return err
+	}
+
+	if err := fn(tx); err != nil {
+		if rbErr := tx.Rollback(); rbErr != nil {
+			return err
+		}
+
+		return err
+	}
+
+	return tx.Commit()
 }
