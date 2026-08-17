@@ -9,17 +9,19 @@ import (
 	"stugo/internal/config"
 	"stugo/internal/database"
 	"stugo/internal/middleware"
+	"stugo/internal/session"
 	"stugo/internal/valkey"
 	"stugo/pkg/logger"
 	"time"
 )
 
 type HttpServer struct {
-	server *http.Server
-	router *gin.Engine
-	log    *logger.Logger
-	db     *database.Database
-	vk *valkey.Valkey
+	server  *http.Server
+	router  *gin.Engine
+	log     *logger.Logger
+	db      *database.Database
+	vk      *valkey.Valkey
+	session *session.Session
 }
 
 func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk *valkey.Valkey) (*HttpServer, error) {
@@ -34,10 +36,11 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk
 	r.Use(middleware.Logger(log))
 
 	httpServer := &HttpServer{
-		log:    log,
-		router: r,
-		db:     db,
-		vk: vk,
+		log:     log,
+		router:  r,
+		db:      db,
+		vk:      vk,
+		session: session.NewSession(vk.Client, cfg.Session),
 		server: &http.Server{
 			Handler: r,
 			Addr:    fmt.Sprintf(":%d", cfg.Port),
