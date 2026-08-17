@@ -1,4 +1,4 @@
-.PHONY: dev tidy clean build
+.PHONY: dev tidy clean check build
 
 dev:
 	go run ./cmd/server
@@ -8,6 +8,10 @@ tidy:
 
 clean:
 	rm -rf bin
+
+check:
+	go vet ./...
+	gofmt -w .
 
 build: bin/server bin/migrate
 
