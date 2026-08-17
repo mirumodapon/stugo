@@ -3,6 +3,8 @@ package valkey
 import (
 	"context"
 	"fmt"
+	"time"
+
 	valkeygo "github.com/valkey-io/valkey-go"
 )
 
@@ -22,7 +24,10 @@ func GetConnection(args ValkeyConnectionArgs) (valkeygo.Client, error) {
 		return nil, err
 	}
 
-	if err := client.Do(context.Background(), client.B().Ping().Build()).Error(); err != nil {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	if err := client.Do(ctx, client.B().Ping().Build()).Error(); err != nil {
 		client.Close()
 		return nil, err
 	}
