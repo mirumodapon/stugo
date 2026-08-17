@@ -3,6 +3,7 @@ package database
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"stugo/internal/config"
 	"stugo/pkg/db/mysql"
 )
@@ -46,7 +47,7 @@ func (db *Database) WithTx(ctx context.Context, fn func(tx *sql.Tx) error) error
 
 	if err := fn(tx); err != nil {
 		if rbErr := tx.Rollback(); rbErr != nil {
-			return err
+			return fmt.Errorf("tx err: %v, rb err: %v", err, rbErr)
 		}
 
 		return err
