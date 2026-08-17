@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"go.uber.org/zap"
 	"os"
 	"os/signal"
@@ -17,13 +18,15 @@ func main() {
 	cfg, err := config.Load()
 
 	if err != nil {
-		panic(err)
+		fmt.Fprintf(os.Stderr, "failed to load config: %v\n", err)
+		os.Exit(1)
 	}
 
 	log, err := logger.NewLogger(cfg.Mode)
 
 	if err != nil {
-		panic(err)
+		fmt.Fprintf(os.Stderr, "failed to create logger: %v\n", err)
+		os.Exit(1)
 	}
 
 	defer func() { _ = log.Sync() }()
