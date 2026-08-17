@@ -1,5 +1,10 @@
 package session
 
+// TODO: Session cookie is not HMAC-signed. The secret field is defined but unused.
+// Session ID is stored in the cookie as-is, without signature or format validation.
+
+// FIXME: HMAC-sign the session ID on Create, verify signature and validate ID length/charset on Get/Destroy. */
+
 import (
 	"encoding/json"
 	"fmt"
@@ -43,6 +48,7 @@ func NewSession(vk valkey.Client, cfg config.SessionConfig) *Session {
 	return s
 }
 
+/* NOTE: Session data is currently server-controlled. If it ever includes user input, add a size limit check. */
 func (s *Session) Create(c *gin.Context, data any) (string, error) {
 	id, err := random.GenerateID(32)
 
