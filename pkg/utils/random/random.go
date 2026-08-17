@@ -12,5 +12,5 @@ func GenerateID(size int) (string, error) {
 		return "", err
 	}
 
-	return  base64.URLEncoding.WithPadding(base64.NoPadding).EncodeToString(b), nil
+	return base64.URLEncoding.WithPadding(base64.NoPadding).EncodeToString(b), nil
 }
