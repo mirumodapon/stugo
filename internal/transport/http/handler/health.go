@@ -1,9 +1,11 @@
 package handler
 
 import (
+	"context"
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"stugo/internal/database"
+	"time"
 )
 
 type HealthHandler struct {
@@ -19,7 +21,10 @@ func NewHealthHandler(db *database.Database) *HealthHandler {
 func (h *HealthHandler) Healthz(c *gin.Context) {
 	dbStatus := "ok"
 
-	if err := h.db.Ping(); err != nil {
+	ctx, cancel := context.WithTimeout(c.Request.Context(), 5*time.Second)
+	defer cancel()
+
+	if err := h.db.Ping(ctx); err != nil {
 		dbStatus = "error"
 	}
 

@@ -2,7 +2,6 @@ package valkey
 
 import (
 	"context"
-
 	valkeygo "github.com/valkey-io/valkey-go"
 	"stugo/internal/config"
 	pkgvalkey "stugo/pkg/valkey"
@@ -32,6 +31,6 @@ func (v *Valkey) Close() {
 	v.Client.Close()
 }
 
-func (v *Valkey) Ping() error {
-	return v.Client.Do(context.Background(), v.Client.B().Ping().Build()).Error()
+func (v *Valkey) Ping(ctx context.Context) error {
+	return v.Client.Do(ctx, v.Client.B().Ping().Build()).Error()
 }

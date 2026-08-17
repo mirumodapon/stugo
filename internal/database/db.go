@@ -33,8 +33,8 @@ func (db *Database) Close() error {
 	return db.Db.Close()
 }
 
-func (db *Database) Ping() error {
-	return db.Db.Ping()
+func (db *Database) Ping(ctx context.Context) error {
+	return db.Db.PingContext(ctx)
 }
 
 func (db *Database) WithTx(ctx context.Context, fn func(tx *sql.Tx) error) error {
