@@ -34,6 +34,7 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk
 	r.Use(middleware.Recovery(log))
 	r.Use(middleware.CORS(cfg.CorsOrigins))
 	r.Use(middleware.Logger(log))
+	r.Use(middleware.SecurityHeaders())
 
 	httpServer := &HttpServer{
 		log:     log,
