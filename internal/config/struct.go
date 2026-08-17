@@ -1,12 +1,22 @@
 package config
 
 type Config struct {
-	Mode           string       `mapstructure:"mode"`
-	Port           int          `mapstructure:"port"`
-	TrustedProxies []string     `mapstructure:"trusted_proxies"`
-	CorsOrigins    []string     `mapstructure:"cors_origins"`
-	DB             DBConfig     `mapstructure:"db"`
-	Valkey         ValkeyConfig `mapstructure:"valkey"`
+	Mode           string        `mapstructure:"mode"`
+	Port           int           `mapstructure:"port"`
+	TrustedProxies []string      `mapstructure:"trusted_proxies"`
+	CorsOrigins    []string      `mapstructure:"cors_origins"`
+	Session        SessionConfig `mapstructure:"session"`
+	DB             DBConfig      `mapstructure:"db"`
+	Valkey         ValkeyConfig  `mapstructure:"valkey"`
+}
+
+type SessionConfig struct {
+	Secret     string `mapstructure:"secret"`
+	MaxAge     int    `mapstructure:"max_age"`
+	Secure     bool   `mapstructure:"secure"`
+	HttpOnly   bool   `mapstructure:"http_only"`
+	SameSite   string `mapstructure:"same_site"`
+	CookieName string `mapstructure:"cookie_name"`
 }
 
 type ValkeyConfig struct {
