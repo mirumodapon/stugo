@@ -5,32 +5,46 @@ import (
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"stugo/internal/database"
+	"stugo/internal/valkey"
 	"time"
 )
 
 type HealthHandler struct {
 	db *database.Database
+	vk *valkey.Valkey
 }
 
-func NewHealthHandler(db *database.Database) *HealthHandler {
+func NewHealthHandler(db *database.Database, vk *valkey.Valkey) *HealthHandler {
 	return &HealthHandler{
 		db: db,
+		vk: vk,
 	}
 }
 
 func (h *HealthHandler) Healthz(c *gin.Context) {
-	dbStatus := "ok"
+	var (
+		dbStatus = "ok"
+		vkStatus = "ok"
+	)
 
-	ctx, cancel := context.WithTimeout(c.Request.Context(), 5*time.Second)
-	defer cancel()
+	dbCtx, dbCancel := context.WithTimeout(c.Request.Context(), 5*time.Second)
+	defer dbCancel()
 
-	if err := h.db.Ping(ctx); err != nil {
+	if err := h.db.Ping(dbCtx); err != nil {
 		dbStatus = "error"
+	}
+
+	vkCtx, vkCancel := context.WithTimeout(c.Request.Context(), 5*time.Second)
+	defer vkCancel()
+
+	if err := h.vk.Ping(vkCtx); err != nil {
+		vkStatus = "error"
 	}
 
 	c.JSON(http.StatusOK, gin.H{
 		"server":   "ok",
 		"database": dbStatus,
+		"valkey":   vkStatus,
 	})
 }
 

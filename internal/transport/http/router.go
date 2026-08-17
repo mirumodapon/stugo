@@ -5,7 +5,7 @@ import (
 )
 
 func registerRoutes(server *HttpServer) {
-	healthHandler := handler.NewHealthHandler(server.db)
+	healthHandler := handler.NewHealthHandler(server.db, server.vk)
 
 	r := server.router
 	v1 := r.Group("/api/v1")
