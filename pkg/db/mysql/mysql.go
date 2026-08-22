@@ -2,8 +2,9 @@ package mysql
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
-	_ "github.com/go-sql-driver/mysql"
+	"github.com/go-sql-driver/mysql"
 	"stugo/pkg/db"
 )
 
@@ -21,4 +22,13 @@ func GetMysqlConnection(config GetMysqlConnectionArgs) (*sql.DB, error) {
 	)
 
 	return db.GetConnection("mysql", dsn)
+}
+
+const (
+	MYSQL_ERR_DUP uint16 = 1062
+)
+
+func IsDuplicationError(err error) bool {
+	var mysqlErr *mysql.MySQLError
+	return errors.As(err, &mysqlErr) && mysqlErr.Number == MYSQL_ERR_DUP
 }

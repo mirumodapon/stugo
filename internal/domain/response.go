@@ -1,7 +1,10 @@
 package domain
 
 const (
-// Error codes
+	ErrNotFound       ErrorCode = "NOT_FOUND"
+	ErrUnknown        ErrorCode = "UNKNOWN"
+	ErrInvalidRequest ErrorCode = "INVALID_REQUEST"
+	ErrDuplicate      ErrorCode = "DUPLICATE"
 )
 
 type ErrorCode string
