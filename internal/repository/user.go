@@ -20,20 +20,25 @@ func NewUserRepo(db *database.Database) *UserRepo {
 }
 
 func (u *UserRepo) FindUserById(ctx context.Context, userId domain.UserId) (*domain.User, error) {
-	row := u.db.QB.
-		Select(
-			"user_id", "email", "name",
-			"birthday", "phone", "address",
-			"gender", "graduated", "education", "grade", "type",
-			"created_at", "updated_at",
-		).
+	sql, args, err := sq.Select(
+		"user_id", "email", "name",
+		"birthday", "phone", "address",
+		"gender", "graduated", "education", "grade", "type",
+		"created_at", "updated_at",
+	).
 		From("users").
 		Where(sq.Eq{"user_id": userId}).
-		QueryRowContext(ctx)
+		ToSql()
+
+	if err != nil {
+		return nil, err
+	}
+
+	row := u.db.Db.QueryRowContext(ctx, sql, args...)
 
 	var user domain.User
 
-	err := row.Scan(
+	err = row.Scan(
 		&user.UserId, &user.Email, &user.Name,
 		&user.Birthday, &user.Phone, &user.Address,
 		&user.Gender, &user.Graduated, &user.Education, &user.Grade, &user.Type,

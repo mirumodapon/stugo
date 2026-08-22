@@ -4,15 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-
-	sq "github.com/Masterminds/squirrel"
 	"stugo/internal/config"
 	"stugo/pkg/db/mysql"
 )
 
 type Database struct {
 	Db *sql.DB
-	QB sq.StatementBuilderType
 }
 
 func NewDatabase(cfg *config.DBConfig) (*Database, error) {
@@ -30,7 +27,6 @@ func NewDatabase(cfg *config.DBConfig) (*Database, error) {
 
 	return &Database{
 		Db: db,
-		QB: sq.StatementBuilder.PlaceholderFormat(sq.Question).RunWith(db),
 	}, nil
 }
 
