@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 	"net/http"
+	"stugo/internal/config"
 	"stugo/internal/domain"
 	"stugo/internal/service"
 	"stugo/internal/session"
@@ -14,13 +15,15 @@ type AuthHandler struct {
 	auth    *service.AuthService
 	session *session.Session
 	log     *logger.Logger
+	config  *config.Config
 }
 
-func NewAuthHandler(auth *service.AuthService, session *session.Session, log *logger.Logger) *AuthHandler {
+func NewAuthHandler(auth *service.AuthService, session *session.Session, log *logger.Logger, config *config.Config) *AuthHandler {
 	return &AuthHandler{
 		auth:    auth,
 		session: session,
 		log:     log,
+		config:  config,
 	}
 }
 
@@ -37,7 +40,7 @@ func (h *AuthHandler) GoogleLogin(c *gin.Context) {
 		return
 	}
 
-	c.SetCookie("oauthstate", *state, 600, "/", "", false, true)
+	c.SetCookie("oauthstate", *state, 600, "/", "", h.config.Session.Secure, true)
 	c.Redirect(http.StatusTemporaryRedirect, *url)
 }
 
