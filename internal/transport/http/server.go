@@ -22,6 +22,7 @@ type HttpServer struct {
 	db      *database.Database
 	vk      *valkey.Valkey
 	session *session.Session
+	config  *config.Config
 }
 
 func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk *valkey.Valkey) (*HttpServer, error) {
@@ -41,6 +42,7 @@ func NewServer(log *logger.Logger, cfg *config.Config, db *database.Database, vk
 		router:  r,
 		db:      db,
 		vk:      vk,
+		config:  cfg,
 		session: session.NewSession(vk.Client, cfg.Session),
 		server: &http.Server{
 			Handler: r,

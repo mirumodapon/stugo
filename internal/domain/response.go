@@ -4,6 +4,7 @@ const (
 	ErrNotFound       ErrorCode = "NOT_FOUND"
 	ErrUnknown        ErrorCode = "UNKNOWN"
 	ErrInvalidRequest ErrorCode = "INVALID_REQUEST"
+	ErrUnauthorized   ErrorCode = "UNAUTHORIZED"
 	ErrDuplicate      ErrorCode = "DUPLICATE"
 )
 

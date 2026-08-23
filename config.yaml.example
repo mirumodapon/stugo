@@ -13,3 +13,10 @@ valkey:
   host: localhost
   port: 6379
   password: "stugo"
+google_oauth:
+  client_id: ""
+  client_secret: ""
+  redirect_uri: "http://localhost:8000/api/v1/auth/google/cb"
+  scope:
+    - "https://www.googleapis.com/auth/userinfo.email"
+    - "https://www.googleapis.com/auth/userinfo.profile"

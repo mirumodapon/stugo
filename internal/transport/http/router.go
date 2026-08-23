@@ -8,9 +8,12 @@ import (
 
 func registerRoutes(server *HttpServer) {
 	userRepo := repository.NewUserRepo(server.db)
+
 	userService := service.NewUserService(userRepo)
+	authService := service.NewAuthService(userRepo, server.vk, &server.config.GoogleOauth)
 
 	healthHandler := handler.NewHealthHandler(server.db, server.vk)
+	authHandler := handler.NewAuthHandler(authService, server.session, server.log)
 	userHandler := handler.NewUserHandler(userService, server.log)
 
 	r := server.router
@@ -18,6 +21,12 @@ func registerRoutes(server *HttpServer) {
 
 	v1.GET("/healthz", healthHandler.Healthz)
 	v1.GET("/health/ping", healthHandler.Ping)
+
+	auth := v1.Group("/auth")
+	{
+		auth.GET("/google", authHandler.GoogleLogin)
+		auth.GET("/google/cb", authHandler.GoogleCallback)
+	}
 
 	v1.GET("/users/:id", userHandler.GetUserById)
 	v1.POST("/users", userHandler.CreateUser)

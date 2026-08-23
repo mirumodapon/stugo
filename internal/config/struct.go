@@ -8,6 +8,7 @@ type Config struct {
 	Session        SessionConfig `mapstructure:"session"`
 	DB             DBConfig      `mapstructure:"db"`
 	Valkey         ValkeyConfig  `mapstructure:"valkey"`
+	GoogleOauth    GoogleOauth   `mapstructure:"google_oauth"`
 }
 
 type SessionConfig struct {
@@ -31,4 +32,11 @@ type DBConfig struct {
 	User     string `mapstructure:"user"`
 	Password string `mapstructure:"password"`
 	Name     string `mapstructure:"name"`
+}
+
+type GoogleOauth struct {
+	ClientID     string   `mapstructure:"client_id"`
+	ClientSecret string   `mapstructure:"client_secret"`
+	RedirectURI  string   `mapstructure:"redirect_uri"`
+	Scope        []string `mapstructure:"scope"`
 }
