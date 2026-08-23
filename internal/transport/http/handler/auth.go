@@ -58,6 +58,8 @@ func (h *AuthHandler) GoogleCallback(c *gin.Context) {
 		return
 	}
 
+	c.SetCookie("oauthstate", "", -1, "/", "", h.config.Session.Secure, true)
+
 	if oauthErr := c.Query("error"); oauthErr != "" {
 		h.log.Warn(
 			"GoogleCallback rejected by google",
