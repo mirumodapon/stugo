@@ -28,6 +28,9 @@ func registerRoutes(server *HttpServer) {
 		auth.GET("/google/cb", authHandler.GoogleCallback)
 	}
 
-	v1.GET("/users/:id", userHandler.GetUserById)
-	v1.POST("/users", userHandler.CreateUser)
+	user := v1.Group("/users")
+	{
+		user.GET("/:id", userHandler.GetUserById)
+		user.POST("", userHandler.CreateUser)
+	}
 }
