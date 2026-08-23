@@ -14,17 +14,15 @@ import (
 	"stugo/internal/config"
 	"stugo/internal/domain"
 	"stugo/internal/repository"
-	"stugo/internal/valkey"
 	"stugo/pkg/utils/random"
 )
 
 type AuthService struct {
-	vk             *valkey.Valkey
 	userRepo       *repository.UserRepo
 	googleProvider *oauth2.Config
 }
 
-func NewAuthService(userRepo *repository.UserRepo, vk *valkey.Valkey, config *config.GoogleOauth) *AuthService {
+func NewAuthService(userRepo *repository.UserRepo, config *config.GoogleOauth) *AuthService {
 	var googleProvider = &oauth2.Config{
 		ClientID:     config.ClientID,
 		ClientSecret: config.ClientSecret,
@@ -35,7 +33,6 @@ func NewAuthService(userRepo *repository.UserRepo, vk *valkey.Valkey, config *co
 
 	return &AuthService{
 		userRepo:       userRepo,
-		vk:             vk,
 		googleProvider: googleProvider,
 	}
 }

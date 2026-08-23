@@ -10,7 +10,7 @@ func registerRoutes(server *HttpServer) {
 	userRepo := repository.NewUserRepo(server.db)
 
 	userService := service.NewUserService(userRepo)
-	authService := service.NewAuthService(userRepo, server.vk, &server.config.GoogleOauth)
+	authService := service.NewAuthService(userRepo, &server.config.GoogleOauth)
 
 	healthHandler := handler.NewHealthHandler(server.db, server.vk)
 	authHandler := handler.NewAuthHandler(authService, server.session, server.log, server.config)
