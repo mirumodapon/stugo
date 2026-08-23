@@ -93,7 +93,7 @@ func (h *AuthHandler) GoogleCallback(c *gin.Context) {
 			zap.String("email", guser.Email),
 		)
 
-		BadRequest(c, domain.ErrUnauthorized, "Google email is not verified.", nil)
+		Unauthorized(c, domain.ErrUnauthorized, "Google email is not verified.", nil)
 		return
 	}
 
@@ -115,7 +115,7 @@ func (h *AuthHandler) GoogleCallback(c *gin.Context) {
 			zap.String("email", guser.Email),
 		)
 
-		BadRequest(c, domain.ErrUnauthorized, "Invalid user.", nil)
+		Unauthorized(c, domain.ErrUnauthorized, "Invalid user.", nil)
 		return
 	}
 

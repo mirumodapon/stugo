@@ -31,6 +31,10 @@ func BadRequest(c *gin.Context, code domain.ErrorCode, msg string, meta *domain.
 	Fail(c, http.StatusBadRequest, &domain.ErrorInfo{Code: code, Message: msg}, meta)
 }
 
+func Unauthorized(c *gin.Context, code domain.ErrorCode, msg string, meta *domain.Meta) {
+	Fail(c, http.StatusUnauthorized, &domain.ErrorInfo{Code: code, Message: msg}, meta)
+}
+
 func NotFound(c *gin.Context, code domain.ErrorCode, msg string, meta *domain.Meta) {
 	Fail(c, http.StatusNotFound, &domain.ErrorInfo{Code: code, Message: msg}, meta)
 }
