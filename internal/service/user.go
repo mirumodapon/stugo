@@ -3,18 +3,14 @@ package service
 import (
 	"context"
 	"stugo/internal/domain"
+	"stugo/internal/repository"
 )
 
-type UserRepository interface {
-	FindUserById(ctx context.Context, userId domain.UserId) (*domain.User, error)
-	CreateUser(ctx context.Context, request *domain.CreateUserRequest) error
-}
-
 type UserService struct {
-	repo UserRepository
+	repo *repository.UserRepo
 }
 
-func NewUserService(repo UserRepository) *UserService {
+func NewUserService(repo *repository.UserRepo) *UserService {
 	return &UserService{
 		repo: repo,
 	}
